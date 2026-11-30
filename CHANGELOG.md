@@ -2,6 +2,18 @@
 
 **English** · [Español](CHANGELOG.es.md) · [日本語](CHANGELOG.ja.md)
 
+## 3.2.2 — 2026-11-30
+
+Spanish texts of Help and the window; documentation. Passwords are made exactly as in 3.2.1.
+
+- **Changed:** Spanish: «Intro» for the key in Help, and «la lista de la EFF» in the window and in About.
+- **Changed:** Help, README and user guides say that Forja is made for screen readers through Microsoft Active
+  Accessibility and that Narrator will be tested later, and that it is made for Windows 10 (1809 or later) and 11,
+  tested on Windows 11.
+- **Fixed:** README and guides: the missing keys, how many passwords among the settings kept, the look-alikes left
+  out by the No symbols profile, the guessing-time table in order, Spanish numbers written 7776 and 100 000, and
+  small fixes of grammar and wording in the three languages.
+
 ## 3.2.1 — 2026-11-30
 
 - **Changed:** updates check the setup's own signature (`Forja-Setup-<version>.exe.sig`, by one of the author's
@@ -173,8 +185,8 @@ repository is now `forja-windows` (GitHub forwards the old address).
 
 ## 1.0.1 — 2026-11-10
 
-- The About window shows the license (GPL-2.0-only, no warranty) in English, Japanese and Spanish.
-- User guides: new section 10, License.
+- The About window shows the licence (GPL-2.0-only, no warranty) in English, Japanese and Spanish.
+- User guides: new section 10, Licence.
 - Project files: README (English, Spanish, Japanese), LICENSE, CHANGELOG, `.gitignore`, `.gitattributes`.
 
 ## 1.0.0 — 2026-11-09

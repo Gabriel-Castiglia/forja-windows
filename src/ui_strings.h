@@ -356,9 +356,10 @@ const wchar_t* const STR[LANG_COUNT][S_COUNT] = {
 		L"closes Forja, installs in silence with the same options and opens Forja again. A portable copy "
 		L"cannot update itself: it offers the download page instead.\n"
 		L"# Screen readers and scaling\n"
-		L"Narrator and other screen readers read the whole window: every control by name, the switches and "
-		L"chips as check boxes that are on or off, the slider with its value, each row of the list as its "
-		L"password, and the menus; the status line is read out whenever it changes. Moved to a screen with "
+		L"Forja is made for screen readers through Microsoft Active Accessibility: every control has its name, the "
+		L"switches and chips are check boxes that are on or off, the slider has its value and each row of the "
+		L"list its password; the status line is announced whenever it changes. Narrator will be tested later."
+		L" Moved to a screen with "
 		L"another scale, the window is drawn again at that scale, sharp.\n"
 		L"# Settings\n"
 		L"They are kept in %APPDATA%\\Forja\\forja.ini. To use the program portable, from a "
@@ -663,9 +664,10 @@ const wchar_t* const STR[LANG_COUNT][S_COUNT] = {
 		L"ことはありません)、Forja を閉じ、同じ設定のまま自動でインストールして、Forja をもう一度開きます。"
 		L"ポータブル版は自動では更新できないため、代わりにダウンロードページを開くことを提案します。\n"
 		L"# スクリーンリーダーと表示倍率\n"
-		L"ナレーターなどのスクリーンリーダーは、ウィンドウ全体を読み上げます。すべてのコントロールの名前、"
-		L"オン・オフのチェックボックスとしてのスイッチとチップ、スライダーの値、一覧の各行のパスワード、"
-		L"メニュー、そして変化するたびに状態表示を読み上げます。表示倍率の異なる画面にウィンドウを移すと、"
+		L"Forja は Microsoft Active Accessibility を通じてスクリーンリーダーに対応するように作っています。"
+		L"コントロールの名前、オン・オフのチェックボックスとしてのスイッチとチップ、スライダーの値、一覧の各行の"
+		L"パスワードを伝え、状態表示は変わるたびに通知します。ナレーターでのテストは今後行います。"
+		L"表示倍率の異なる画面にウィンドウを移すと、"
 		L"その倍率でくっきりと描き直されます。\n"
 		L"# 設定\n"
 		L"設定は %APPDATA%\\Forja\\forja.ini に保存されます。USB メモリーや共有フォルダーから"
@@ -783,7 +785,7 @@ const wchar_t* const STR[LANG_COUNT][S_COUNT] = {
 	[S_CLR_FMT_M]      = L"%d min",
 	[S_TIP_CLEARTIME]  = L"Cuánto tiempo queda en el portapapeles una contraseña copiada.\n"
 	                     L"Elegir un tiempo también activa el borrado.",
-	[S_WORDS_NOTE]     = L"Palabras de la lista EFF de 7776 palabras en inglés: cada una suma 12,9 bits.",
+	[S_WORDS_NOTE]     = L"Palabras de la lista de la EFF de 7776 palabras en inglés: cada una suma 12,9 bits.",
 	[S_PIN_NOTE]       = L"Un PIN solo es seguro donde los intentos fallidos están limitados (tarjetas, teléfonos, cerraduras).",
 	[S_GENERATE]       = L"Generar",
 	[S_TIP_GENERATE]   = L"Un juego nuevo de contraseñas (F5). No se guarda nada.",
@@ -921,7 +923,7 @@ const wchar_t* const STR[LANG_COUNT][S_COUNT] = {
 		L"\x2022 O elige un perfil listo con el botón Perfil (o el menú Contraseñas).\n"
 		L"\x2022 Ajusta las opciones: cada cambio genera un juego nuevo al instante. Generar (F5) hace otro.\n"
 		L"\x2022 Para copiar una: clic en el ícono de copiar al final de su fila, doble clic en la fila, o "
-		L"selecciónala y pulsa Enter o Ctrl+C. Ctrl+Mayús+C copia todas; Ctrl+S las guarda en un archivo de texto.\n"
+		L"selecciónala y pulsa Intro o Ctrl+C. Ctrl+Mayús+C copia todas; Ctrl+S las guarda en un archivo de texto.\n"
 		L"# Cuando un sitio no acepta algunos caracteres\n"
 		L"\x2022 No acepta símbolos: elige el perfil «Sin símbolos» o desactiva el botón #$%.\n"
 		L"\x2022 Acepta solo algunos símbolos: elige Símbolos → Mínimos (- _ .), o «Los míos» y escribe "
@@ -971,9 +973,10 @@ const wchar_t* const STR[LANG_COUNT][S_COUNT] = {
 		L"mismas opciones y vuelve a abrir Forja. Una copia portable no puede actualizarse sola: en su lugar "
 		L"ofrece abrir la página de descarga.\n"
 		L"# Lectores de pantalla y escala\n"
-		L"El Narrador y los otros lectores de pantalla leen toda la ventana: cada control por su nombre, los "
-		L"interruptores y las fichas como casillas activadas o desactivadas, el deslizador con su valor, cada fila "
-		L"de la lista como su contraseña, y los menús; la línea de estado se lee cada vez que cambia. Si la "
+		L"Forja está hecho para los lectores de pantalla mediante Microsoft Active Accessibility: cada control "
+		L"expone su nombre, los interruptores y las fichas son casillas activadas o desactivadas, el deslizador "
+		L"tiene su valor y cada fila de la lista su contraseña; la línea de estado se anuncia cada vez que cambia. "
+		L"El Narrador se probará más adelante. Si la "
 		L"ventana pasa a una pantalla con otra escala, se vuelve a dibujar a esa escala, nítida.\n"
 		L"# Configuración\n"
 		L"Se guarda en %APPDATA%\\Forja\\forja.ini. Para usarlo como portable, desde una memoria USB o "
@@ -991,7 +994,7 @@ const wchar_t* const STR[LANG_COUNT][S_COUNT] = {
 	                     L"reglas elegidas. No guarda ni envía nada: las contraseñas existen solo en esta ventana "
 	                     L"hasta que las copias o guardas.",
 	[S_ABOUT_AUTHOR]   = L"Autor: %ls",
-	[S_ABOUT_CREDITS]  = L"Palabras de las frases: la lista grande de EFF, de la Electronic Frontier Foundation, "
+	[S_ABOUT_CREDITS]  = L"Palabras de las frases: la lista grande de la EFF, de la Electronic Frontier Foundation, "
 	                     L"bajo CC BY 3.0 US (eff.org/dice). Ícono: un yunque y un martillo dibujados para Forja (2026), "
 	                     L"bajo la GPL-2.0 como el resto.",
 	[S_ABOUT_LICENSE]  = L"Software libre bajo la Licencia Pública General de GNU, versión 2 (GPL-2.0-only). "

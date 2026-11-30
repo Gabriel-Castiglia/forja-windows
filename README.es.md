@@ -7,13 +7,14 @@
 
 <p align="center"><img src="docs/images/window_es.png" width="560" alt="La ventana principal de Forja"></p>
 
-> **Solo para Windows 10 (versión 1809 o posterior) u 11, en x64 (Intel o AMD de 64 bits).** No hay versión para
+> **Hecho para Windows 10 (versión 1809 o posterior) y 11, solo en x64 (Intel o AMD de 64 bits); probado en
+> Windows 11.** No hay versión para
 > procesadores ARM.
 
 En la *forja* el metal toma forma a golpes de martillo sobre el yunque, como aquí cada contraseña sale del puro azar.
 Hasta la versión 2.1 se llamaba Wyrmhold.
 
-- **Tres tipos:** caracteres al azar (4–128), frases con la lista de 7.776 palabras de la EFF (3–12 palabras) y PIN
+- **Tres tipos:** caracteres al azar (4–128), frases con la lista de la EFF de 7776 palabras (3–12 palabras) y PIN
   (4–128 dígitos); de 1 a 50 a la vez.
 - **Perfiles** para los casos de siempre, incluidos los sitios que no aceptan símbolos, los que aceptan solo
   `- _ .`, los de longitud máxima corta, Wi-Fi y PIN. Juegos de símbolos: básicos, todos, mínimos o los tuyos;
@@ -30,9 +31,9 @@ Hasta la versión 2.1 se llamaba Wyrmhold.
   `Forja-Setup-VERSIÓN.exe.sig`, y se comprueba con ella (si no la valida se borra y nunca se ejecuta), se instala en silencio con
   las mismas opciones y Forja vuelve a abrirse. Una copia portable solo ofrece abrir la página de descarga. Ver
   [Actualizaciones](#actualizaciones).
-- **Accesible:** el Narrador y los otros lectores de pantalla nombran cada control, con el estado de los
-  interruptores, las fichas y los modos, el valor del deslizador, las contraseñas de la lista y los menús, y leen
-  la línea de estado cuando cambia. Todo se puede hacer con el teclado. Nítido en cualquier pantalla: si la
+- **Accesible:** hecho para los lectores de pantalla mediante Microsoft Active Accessibility: cada control tiene
+  nombre, con el estado de los interruptores, las fichas y los modos, el valor del deslizador, las contraseñas de la
+  lista y los menús, y la línea de estado se anuncia cuando cambia (el Narrador se probará más adelante). Todo se puede hacer con el teclado. Nítido en cualquier pantalla: si la
   ventana pasa a una pantalla con otra escala, se vuelve a dibujar a esa escala.
 - Inglés, japonés y español; tema claro, oscuro o como Windows y doce colores, que también pintan el ícono.
 - **Instalador** en los tres idiomas, por usuario y sin permisos de administrador, con un desinstalador limpio.
@@ -58,7 +59,7 @@ Hasta la versión 2.1 se llamaba Wyrmhold.
 
 No guarda ni envía nada. Las contraseñas existen solo en la ventana hasta que las copias o guardas, y desaparecen
 al cerrar Forja. `forja.ini` (en `%APPDATA%\Forja`, o junto a un `forja.exe` portable) guarda el tipo y sus
-opciones, el borrado del portapapeles, la búsqueda de actualizaciones, el tema, el color, el idioma, la última
+opciones, la cantidad de contraseñas, el borrado del portapapeles, la búsqueda de actualizaciones, el tema, el color, el idioma, la última
 carpeta usada para guardar y la posición de la ventana — nunca una contraseña ni nada de lo copiado. La única
 conexión que hace Forja es la búsqueda de actualizaciones, que le pregunta a GitHub el número de la última versión,
 y solo si lo permites.
@@ -70,9 +71,9 @@ El botón **Perfil** (o el menú **Contraseñas**) configura todo de una vez; si
 
 | Perfil | Configuración | Entropía |
 |---|---|---|
-| Estándar | 20 caracteres, las cuatro clases, símbolos básicos `! @ # $ % & * + - = ?`, sin parecidos (la de fábrica) | 122 bits |
+| Estándar | 20 caracteres, las cuatro clases, símbolos básicos `! @ # $ % & * + - = ?`, sin parecidos (el de fábrica) | 122 bits |
 | Máxima | 32 caracteres, los 32 símbolos imprimibles, con parecidos | 210 bits |
-| Sin símbolos | 20 caracteres: letras y dígitos | 117 bits |
+| Sin símbolos | 20 caracteres: letras y dígitos, sin parecidos | 117 bits |
 | Símbolos mínimos | 20 caracteres, solo los símbolos `- _ .`, empezando con letra | 117 bits |
 | Corta | 12 caracteres, empezando con letra, sin repetir seguidos | 72 bits |
 | Wi-Fi | 20 caracteres, minúsculas y dígitos: fácil de escribir en un teléfono o un televisor | 101 bits |
@@ -80,7 +81,7 @@ El botón **Perfil** (o el menú **Contraseñas**) configura todo de una vez; si
 | PIN | 6 dígitos, sin repetidos ni series | 19 bits |
 
 Niveles de fuerza: menos de 36 bits muy débil, menos de 50 débil, menos de 64 aceptable, menos de 80 fuerte, 80 o
-más muy fuerte. El tiempo para adivinarla supone un atacante con el archivo que prueba 100.000 millones de
+más muy fuerte. El tiempo para adivinarla supone un atacante con el archivo que prueba 100 000 millones de
 contraseñas por segundo. La escala va de «al instante» y «segundos» a «miles de millones de años» y «billones de
 años»; por encima, «mucho más que la edad del universo».
 
@@ -90,11 +91,14 @@ años»; por encima, «mucho más que la edad del universo».
 |---|---|
 | `Ctrl+1`, `Ctrl+2`, `Ctrl+3` | Caracteres, Frase, PIN |
 | `F5` | Generar un juego nuevo |
-| `Enter`, `Ctrl+C`, doble clic | Copiar la contraseña seleccionada |
+| `Intro`, `Ctrl+C`, doble clic | Copiar la contraseña seleccionada |
 | `Ctrl+Mayús+C` | Copiar todas, una por línea |
 | `Ctrl+S` | Guardar todas en un archivo de texto |
 | `F1` | Ayuda |
 | `Esc` | Cerrar Ayuda, Acerca de o Tema y color |
+| `Tab`, `Mayús+Tab` | Pasar de un control a otro; `Espacio` activa o desactiva una ficha o un interruptor |
+| Flechas, `RePág`, `AvPág`, `Inicio`, `Fin` | Mover el deslizador (de uno en uno, de cuatro en cuatro, hasta un extremo) |
+| `Alt` + letra subrayada | Abrir un menú |
 
 ## Portapapeles
 
@@ -140,7 +144,7 @@ forja.exe /out:<archivo> [/mode:chars|words|pin] [/len:N] [/words:N] [/count:N] 
 ```
 
 `/out` escribe las contraseñas, una por línea, y termina sin abrir la ventana. Sin opciones usa el perfil Estándar,
-diga lo que diga la configuración; no se escribe nada en `forja.ini`. `/count` llega hasta 100.000.
+diga lo que diga la configuración; no se escribe nada en `forja.ini`. `/count` llega hasta 100 000.
 Opciones: `/preset:0`–`7` (los perfiles en el orden de arriba), `/classes:luds`, `/symbols:basic|all|min|custom:<caracteres>`,
 `/exclude:<caracteres>`, `/ambiguous` (permite los parecidos), `/norepeat`, `/startletter`,
 `/sep:hyphen|space|dot|underscore|none|digit`, `/nocap`, `/nonumber`, `/allowruns`. `/entropy:<archivo>` escribe en

@@ -2,6 +2,18 @@
 
 [English](CHANGELOG.md) · **Español** · [日本語](CHANGELOG.ja.md)
 
+## 3.2.2 — 2026-11-30
+
+Textos en español de la Ayuda y de la ventana; documentación. Las contraseñas se generan exactamente como en la 3.2.1.
+
+- **Cambiado:** español: «Intro» para la tecla en la Ayuda, y «la lista de la EFF» en la ventana y en Acerca de.
+- **Cambiado:** la Ayuda, el README y las guías de uso dicen que Forja está hecho para los lectores de pantalla
+  mediante Microsoft Active Accessibility y que el Narrador se probará más adelante, y que está hecho para
+  Windows 10 (1809 o posterior) y 11, probado en Windows 11.
+- **Corregido:** README y guías: las teclas que faltaban, la cantidad de contraseñas entre lo que se guarda, los
+  parecidos que deja fuera el perfil Sin símbolos, la tabla de tiempos en orden, los números en español escritos
+  7776 y 100 000, y pequeños arreglos de gramática y redacción en los tres idiomas.
+
 ## 3.2.1 — 2026-11-30
 
 - **Cambiado:** las actualizaciones comprueban la firma del instalador (`Forja-Setup-VERSIÓN.exe.sig`, con una de

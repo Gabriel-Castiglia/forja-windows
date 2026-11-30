@@ -7,7 +7,8 @@
 
 <p align="center"><img src="docs/images/window_en.png" width="560" alt="The main window of Forja"></p>
 
-> **Windows 10 (version 1809 or later) or Windows 11, on x64 (64-bit Intel or AMD) only.** There is no build for
+> **Made for Windows 10 (version 1809 or later) and Windows 11, on x64 (64-bit Intel or AMD) only; tested on
+> Windows 11.** There is no build for
 > ARM processors.
 
 *Forja* is Spanish for forge, where metal takes shape under the hammer, on the anvil — as each password here takes
@@ -29,9 +30,9 @@ shape from pure chance. Until version 2.1 it was called Wyrmhold.
   downloaded only with the author's signature of it, `Forja-Setup-<version>.exe.sig`, and checked against it (a
   file it does not validate is deleted, never run), installed in silence with the same options, and Forja opens
   again. A portable copy only offers the download page. See [Updates](#updates).
-- **Accessible:** Narrator and other screen readers name every control, with the state of switches, chips and
-  modes, the value of the slider, the passwords of the list and the menus, and read the status line out as it
-  changes. Everything works from the keyboard. Sharp on every screen: moved to a screen with another scale, the
+- **Accessible:** made for screen readers through Microsoft Active Accessibility: every control has a name, with
+  the state of switches, chips and modes, the value of the slider, the passwords of the list and the menus, and
+  the status line is announced as it changes (Narrator will be tested later). Everything works from the keyboard. Sharp on every screen: moved to a screen with another scale, the
   window is drawn again at that scale.
 - English, Japanese and Spanish; light, dark or as-Windows theme and twelve colours, which also colour the icon.
 - **Setup** in the three languages, per user with no administrator rights, with a clean uninstaller. Or portable:
@@ -58,7 +59,7 @@ shape from pure chance. Until version 2.1 it was called Wyrmhold.
 
 Nothing is stored or sent anywhere. The passwords exist only in the window until you copy or save them, and are
 gone when Forja closes. `forja.ini` (in `%APPDATA%\Forja`, or beside a portable `forja.exe`) keeps the kind and its
-settings, the clipboard clearing, the update check, theme, colour, language, the last folder used for saving and
+settings, how many passwords, the clipboard clearing, the update check, theme, colour, language, the last folder used for saving and
 the window's place — never a password or anything copied. The only connection Forja ever makes is the update
 check, which asks GitHub for the number of the latest version, and only if you allow it.
 
@@ -71,7 +72,7 @@ The **Profile** button (or the **Passwords** menu) sets everything at once; afte
 |---|---|---|
 | Standard | 20 characters, the four kinds, basic symbols `! @ # $ % & * + - = ?`, no look-alikes (the default) | 122 bits |
 | Maximum | 32 characters, all 32 printable symbols, look-alikes allowed | 210 bits |
-| No symbols | 20 characters: letters and digits | 117 bits |
+| No symbols | 20 characters: letters and digits, no look-alikes | 117 bits |
 | Minimal symbols | 20 characters, symbols only `- _ .`, starting with a letter | 117 bits |
 | Short | 12 characters, starting with a letter, no repeats in a row | 72 bits |
 | Wi-Fi | 20 characters, lowercase letters and digits: easy to type on a phone or TV | 101 bits |
@@ -94,6 +95,9 @@ universe".
 | `Ctrl+S` | Save all to a text file |
 | `F1` | Help |
 | `Esc` | Close Help, About or Theme and colour |
+| `Tab`, `Shift+Tab` | Move between the controls; `Space` switches a chip or switch |
+| Arrows, `PgUp`, `PgDn`, `Home`, `End` | Move the slider (by one, by four, to either end) |
+| `Alt` + underlined letter | Open a menu |
 
 ## Clipboard
 
@@ -187,7 +191,7 @@ not installed).
 
 ---
 
-## License
+## Licence
 
 Free software under the **GNU General Public License, version 2 only** (GPL-2.0-only), with no warranty — see [`LICENSE`](LICENSE).
 
