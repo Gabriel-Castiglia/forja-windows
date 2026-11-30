@@ -26,8 +26,8 @@ shape from pure chance. Until version 2.1 it was called Wyrmhold.
   left alone. See [Clipboard](#clipboard).
 - **Updates that install themselves:** Help → Check for updates, and once a day by itself if you say yes when Forja
   first starts (can be switched off). One question — Update now, What's new or Later — and then the setup is
-  downloaded only if the release carries the author's signature, checked against the release's `SHA256SUMS.txt`
-  (a file that does not match is deleted, never run), installed in silence with the same options, and Forja opens
+  downloaded only with the author's signature of it, `Forja-Setup-<version>.exe.sig`, and checked against it (a
+  file it does not validate is deleted, never run), installed in silence with the same options, and Forja opens
   again. A portable copy only offers the download page. See [Updates](#updates).
 - **Accessible:** Narrator and other screen readers name every control, with the state of switches, chips and
   modes, the value of the slider, the passwords of the list and the menus, and read the status line out as it
@@ -120,14 +120,15 @@ universe".
   answer saves nothing, checks nothing that time and asks again on the next start. A start by the setup after an
   update keeps the daily check on, without asking.
 - When the release is newer, one question: **Update now**, **What's new** (opens the release page) or **Later**.
-- **Update now** first checks that the release's `SHA256SUMS.txt` carries the author's signature (`release.sig`,
-  checked against two keys built into Forja); a release without a valid one installs nothing and can only be
-  downloaded by hand from its page. Then it downloads `Forja-Setup-<version>.exe` and compares the SHA-256; if it
-  does not match, the file is deleted and never run. Then Forja closes (a copy waiting to be
+- **Update now** downloads `Forja-Setup-<version>.exe` with the author's signature of it
+  (`Forja-Setup-<version>.exe.sig`, checked against two keys built into Forja); a file it does not validate is
+  deleted and never run, and a release without a valid signature can only be downloaded by hand from its page. A
+  release made before 3.2.1 has no such file: its `SHA256SUMS.txt` must then carry the author's signature
+  (`release.sig`), and the setup is compared with the SHA-256 in it. Then Forja closes (a copy waiting to be
   wiped goes), the setup runs with `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, keeping the install folder,
   language and tasks chosen before, waits for Forja to have exited and starts it again.
 - A **portable** copy (not the one the setup installed) cannot update itself: it offers the download page.
-- Releases must therefore carry the setup, a `SHA256SUMS.txt` (`hash  file name` per line) and its `release.sig`.
+- Releases must therefore carry the setup and its signature, `Forja-Setup-<version>.exe.sig`.
 
 ## Command line
 

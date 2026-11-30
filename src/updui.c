@@ -176,10 +176,27 @@ void removeUpdateLeftovers(void)
 	FindClose(h);
 }
 
-/* The thread of the download: SHA256SUMS.txt, then the setup, then its hash. The hash is taken
- * through a handle that denies writing and deleting to everyone else and stays open until the
- * setup has been started (onUpdateDone), so the file that runs is the file that was checked.
- * A setup that is incomplete or does not match is deleted here, so it can never be run. */
+/* The whole of an open file, for checking its signature; NULL if it cannot be read. */
+static char* readHandle(HANDLE f, DWORD* n)
+{
+	LARGE_INTEGER size;
+	char* p;
+	DWORD got = 0;
+
+	if (!GetFileSizeEx(f, &size) || size.QuadPart > 512u * 1024 * 1024) return NULL;
+	p = (char*)malloc((size_t)size.QuadPart + 1);
+	if (!p) return NULL;
+	SetFilePointer(f, 0, NULL, FILE_BEGIN);
+	if (!ReadFile(f, p, (DWORD)size.QuadPart, &got, NULL) || got != (DWORD)size.QuadPart) { free(p); return NULL; }
+	*n = got;
+	return p;
+}
+
+/* The thread of the download: the setup's own signature (or, for a release made before it, the
+ * signed SHA256SUMS.txt), then the setup, then its check. The check is made through a handle that
+ * denies writing and deleting to everyone else and stays open until the setup has been started
+ * (onUpdateDone), so the file that runs is the file that was checked. A setup that is incomplete
+ * or does not validate is deleted here, so it can never be run. */
 static DWORD WINAPI downloadThread(void* arg)
 {
 	UpdJob* j = (UpdJob*)arg;
@@ -198,28 +215,36 @@ static DWORD WINAPI downloadThread(void* arg)
 	m.p = (char*)malloc(m.cap);
 	if (!m.p) { j->err = ERROR_OUTOFMEMORY; finishJob(j); return 0; }
 	m.p[0] = 0;
-	MultiByteToWideChar(CP_UTF8, 0, j->rel.sumsUrl, -1, url, 1024);
-	j->err = upd_http_get(url, UPD_AGENT, NULL, 30000, sinkMem, &m);
-	/* the author's signature of the list first (release.sig): without a valid one nothing is
-	 * downloaded or run, so a release someone else put on the page never installs itself */
-	if (!j->err)
+	/* the setup's own signature, kept for after the download */
+	if (j->rel.setupSigUrl[0])
 	{
-		MemSink sg;
-		sg.cap = 1024;
-		sg.n = 0;
-		sg.p = (char*)malloc(sg.cap);
-		if (!sg.p) j->err = ERROR_OUTOFMEMORY;
-		else
-		{
-			sg.p[0] = 0;
-			MultiByteToWideChar(CP_UTF8, 0, j->rel.sigUrl, -1, url, 1024);
-			j->err = upd_http_get(url, UPD_AGENT, NULL, 30000, sinkMem, &sg);
-			if (!j->err && !upd_signature_valid(m.p, m.n, sg.p)) j->errStr = S_UPD_BADSIG;
-			free(sg.p);
-		}
+		MultiByteToWideChar(CP_UTF8, 0, j->rel.setupSigUrl, -1, url, 1024);
+		j->err = upd_http_get(url, UPD_AGENT, NULL, 30000, sinkMem, &m);
 	}
-	if (!j->err && !j->errStr && !upd_hash_for(m.p, j->rel.setupName, want)) j->errStr = S_UPD_NOHASH;
-	free(m.p);
+	else
+	{
+		MultiByteToWideChar(CP_UTF8, 0, j->rel.sumsUrl, -1, url, 1024);
+		j->err = upd_http_get(url, UPD_AGENT, NULL, 30000, sinkMem, &m);
+		/* the author's signature of the list first (release.sig): without a valid one nothing is
+		 * downloaded or run, so a release someone else put on the page never installs itself */
+		if (!j->err)
+		{
+			MemSink sg;
+			sg.cap = 1024;
+			sg.n = 0;
+			sg.p = (char*)malloc(sg.cap);
+			if (!sg.p) j->err = ERROR_OUTOFMEMORY;
+			else
+			{
+				sg.p[0] = 0;
+				MultiByteToWideChar(CP_UTF8, 0, j->rel.sigUrl, -1, url, 1024);
+				j->err = upd_http_get(url, UPD_AGENT, NULL, 30000, sinkMem, &sg);
+				if (!j->err && !upd_signature_valid(m.p, m.n, sg.p)) j->errStr = S_UPD_BADSIG;
+				free(sg.p);
+			}
+		}
+		if (!j->err && !j->errStr && !upd_hash_for(m.p, j->rel.setupName, want)) j->errStr = S_UPD_NOHASH;
+	}
 
 	if (!j->err && !j->errStr)
 	{
@@ -238,6 +263,13 @@ static DWORD WINAPI downloadThread(void* arg)
 			{
 				j->lock = CreateFileW(j->file, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 				if (j->lock == INVALID_HANDLE_VALUE) j->err = GetLastError();
+				else if (j->rel.setupSigUrl[0])
+				{
+					DWORD n = 0;
+					char* body = readHandle(j->lock, &n);
+					if (!body || !upd_signature_valid(body, n, m.p)) j->errStr = S_UPD_BADSIG;
+					free(body);
+				}
 				else if (!upd_sha256_handle(j->lock, got) || strcmp(got, want)) j->errStr = S_UPD_BADHASH;
 			}
 			if (j->err || j->errStr)
@@ -249,6 +281,7 @@ static DWORD WINAPI downloadThread(void* arg)
 		}
 	}
 	else RemoveDirectoryW(dir);
+	free(m.p);
 	finishJob(j);
 	return 0;
 }
@@ -439,7 +472,8 @@ void onUpdateDone(UpdJob* j)
 			}
 		}
 		else if (!upd_installed_copy()) offerPage(S_UPD_PORTABLE, bare);
-		else if (!j->rel.setupUrl[0] || !j->rel.sumsUrl[0] || !j->rel.sigUrl[0]) offerPage(S_UPD_AVAILABLE, bare);   /* no setup, hashes or signature */
+		else if (!j->rel.setupUrl[0] || (!j->rel.setupSigUrl[0] && (!j->rel.sumsUrl[0] || !j->rel.sigUrl[0])))
+			offerPage(S_UPD_AVAILABLE, bare);   /* no setup, or no signature of it */
 		else
 		{
 			int r = askUpdate(bare);

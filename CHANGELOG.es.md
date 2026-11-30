@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md) · **Español** · [日本語](CHANGELOG.ja.md)
 
+## 3.2.1 — 2026-11-30
+
+- **Cambiado:** las actualizaciones comprueban la firma del instalador (`Forja-Setup-VERSIÓN.exe.sig`, con una de
+  las dos claves del autor). Una versión sin ella se sigue comprobando como antes, por su `SHA256SUMS.txt` firmado.
+
 ## 3.2.0 — 2026-11-27
 
 - **Cambiado:** el tiempo para adivinarla, bajo la barra de fuerza, ahora dice «segundos» por debajo de un minuto,

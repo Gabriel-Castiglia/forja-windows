@@ -190,6 +190,18 @@ int upd_parse_release(const char* json, UpdRelease* r)
 		else if (!_stricmp(name, UPD_SUMS_NAME)) strcpy(r->sumsUrl, url);
 		else if (!_stricmp(name, UPD_SIG_NAME)) strcpy(r->sigUrl, url);
 	}
+	/* the setup's own signature: "<setup>.sig", once the setup is known (the assets come in any order) */
+	if (r->setupName[0])
+	{
+		char want[160];
+		_snprintf(want, sizeof(want), "%s.sig", r->setupName);
+		want[sizeof(want) - 1] = 0;
+		for (p = json; (p = jsonValue(p, "browser_download_url", url, sizeof(url))) != NULL;)
+		{
+			const char* name = strrchr(url, '/');
+			if (!strncmp(url, "https://", 8) && name && !_stricmp(name + 1, want)) strcpy(r->setupSigUrl, url);
+		}
+	}
 	return r->tag[0] != 0;
 }
 
@@ -446,6 +458,7 @@ int upd_selftest(FILE* log)
 		"\"https://github.com/o/r/releases/download/v9.9.9/SHA256SUMS.txt\"},{\"name\":\"Forja-Setup-9.9.9.exe\","
 		"\"browser_download_url\": \"https://github.com/o/r/releases/download/v9.9.9/Forja-Setup-9.9.9.exe\"},"
 		"{\"name\":\"release.sig\",\"browser_download_url\":\"https://github.com/o/r/releases/download/v9.9.9/release.sig\"},"
+		"{\"name\":\"Forja-Setup-9.9.9.exe.sig\",\"browser_download_url\":\"https://github.com/o/r/releases/download/v9.9.9/Forja-Setup-9.9.9.exe.sig\"},"
 		"{\"name\":\"bad\",\"browser_download_url\":\"https://github.com/o/r/releases/download/v9.9.9/Forja-Setup-..%5c.exe\"}]}";
 	static const BYTE abc[32] = { 0xba,0x78,0x16,0xbf,0x8f,0x01,0xcf,0xea,0x41,0x41,0x40,0xde,0x5d,0xae,0x22,0x23,
 	                              0xb0,0x03,0x61,0xa3,0x96,0x17,0x7a,0x9c,0xb4,0x10,0xff,0x61,0xf2,0x00,0x15,0xad };
@@ -481,6 +494,8 @@ int upd_selftest(FILE* log)
 	            "release JSON: the setup asset (an unsafe file name is ignored)");
 	expect(log, !strcmp(r.sumsUrl, "https://github.com/o/r/releases/download/v9.9.9/SHA256SUMS.txt"), "release JSON: SHA256SUMS.txt");
 	expect(log, !strcmp(r.sigUrl, "https://github.com/o/r/releases/download/v9.9.9/release.sig"), "release JSON: release.sig");
+	expect(log, !strcmp(r.setupSigUrl, "https://github.com/o/r/releases/download/v9.9.9/Forja-Setup-9.9.9.exe.sig"),
+	       "release JSON: the setup's own signature");
 	expect(log, !upd_parse_release("{\"message\":\"Not Found\"}", &r), "release JSON: no tag, no release");
 
 	expect(log, upd_sha256("abc", 3, d) && !memcmp(d, abc, 32), "SHA-256 of \"abc\" (FIPS 180-2 example)");

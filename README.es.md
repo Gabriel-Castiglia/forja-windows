@@ -26,8 +26,8 @@ Hasta la versión 2.1 se llamaba Wyrmhold.
   después no se toca. Ver [Portapapeles](#portapapeles).
 - **Actualizaciones que se instalan solas:** Ayuda → Buscar actualizaciones, y una vez por día por su cuenta si
   dices que sí la primera vez que abres Forja (se puede desactivar). Una sola pregunta — Actualizar ahora, Ver
-  novedades o Más tarde — y después se descarga el instalador solo si la versión publicada lleva la firma del autor,
-  se verifica contra su `SHA256SUMS.txt` (si no coincide se borra y nunca se ejecuta), se instala en silencio con
+  novedades o Más tarde — y después se descarga el instalador solo con la firma del autor,
+  `Forja-Setup-VERSIÓN.exe.sig`, y se comprueba con ella (si no la valida se borra y nunca se ejecuta), se instala en silencio con
   las mismas opciones y Forja vuelve a abrirse. Una copia portable solo ofrece abrir la página de descarga. Ver
   [Actualizaciones](#actualizaciones).
 - **Accesible:** el Narrador y los otros lectores de pantalla nombran cada control, con el estado de los
@@ -123,15 +123,15 @@ años»; por encima, «mucho más que la edad del universo».
   sin preguntar.
 - Si la versión publicada es más nueva, una sola pregunta: **Actualizar ahora**, **Ver novedades** (abre la página
   de la versión) o **Más tarde**.
-- **Actualizar ahora** comprueba primero que el `SHA256SUMS.txt` de la versión publicada lleve la firma del autor
-  (`release.sig`, que se comprueba con dos claves que trae Forja); una versión sin firma válida no instala nada y
-  solo se puede descargar manualmente desde su página. Después descarga el instalador `Forja-Setup-VERSIÓN.exe` y compara
-  el SHA-256; si no coincide, el archivo se borra y nunca se ejecuta. Después Forja se cierra (lo copiado que
+- **Actualizar ahora** descarga el instalador `Forja-Setup-VERSIÓN.exe` con la firma del autor
+  (`Forja-Setup-VERSIÓN.exe.sig`, que se comprueba con dos claves que trae Forja); un archivo que la firma no valida
+  se borra y nunca se ejecuta, y una versión sin firma válida solo se puede descargar manualmente desde su página.
+  Una versión publicada antes de la 3.2.1 no trae ese archivo: su `SHA256SUMS.txt` tiene que llevar entonces la firma
+  del autor (`release.sig`), y el instalador se compara con el SHA-256 que figura en él. Después Forja se cierra (lo copiado que
   esperaba borrarse se borra), el instalador corre con `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, conservando la
   carpeta, el idioma y las tareas elegidos antes, espera a que Forja haya terminado y lo vuelve a abrir.
 - Una copia **portable** (no la que instaló el instalador) no puede actualizarse sola: ofrece abrir la página de descarga.
-- Por eso cada versión publicada tiene que traer el instalador, un `SHA256SUMS.txt` (`hash  nombre del archivo` por
-  línea) y su `release.sig`.
+- Por eso cada versión publicada tiene que traer el instalador y su firma, `Forja-Setup-VERSIÓN.exe.sig`.
 
 ## Línea de comandos
 

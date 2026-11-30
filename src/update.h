@@ -27,6 +27,7 @@
 typedef struct {
 	char tag[64];                       /* as published, e.g. "v2.1.0" */
 	char setupUrl[1024], setupName[128];
+	char setupSigUrl[1024];             /* <setup>.sig: the author's signature of the setup's own bytes (from 3.2.1) */
 	char sumsUrl[1024];
 	char sigUrl[1024];                  /* release.sig: the author's signature of SHA256SUMS.txt */
 } UpdRelease;

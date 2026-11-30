@@ -2,6 +2,11 @@
 
 **English** · [Español](CHANGELOG.es.md) · [日本語](CHANGELOG.ja.md)
 
+## 3.2.1 — 2026-11-30
+
+- **Changed:** updates check the setup's own signature (`Forja-Setup-<version>.exe.sig`, by one of the author's
+  two keys). A release without it is still checked as before, through its signed `SHA256SUMS.txt`.
+
 ## 3.2.0 — 2026-11-27
 
 - **Changed:** the guessing time under the strength bar now says "seconds" below a minute, adds "thousands of
